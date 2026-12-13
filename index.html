@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rhyme v0.18.0</title>
+<title>Rhyme v0.19.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -545,16 +545,17 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 .ac-m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-m mark{background:none;color:var(--brand-text);font-weight:700}
 .ac-meta{font-size:12px;color:var(--ink-2);white-space:nowrap}
-.acwrap input#fMemo{padding-right:44px}
+.acwrap input#fMemo,.acwrap input#fPlace{padding-right:44px}
 .kobtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:28px;border-radius:8px;border:1px solid var(--rule-strong);background:var(--surface-2);font-weight:700;font-size:13px;color:var(--ink-2)}
 .kobtn[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand-text);color:var(--brand-text)}
+.sheet-tbl .place-in{min-width:90px}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <div class="brandbox">
-      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.18.0</span></div>
+      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.19.0</span></div>
       <div class="themesw" role="group" aria-label="화면 테마"><button data-act="theme" data-v="auto" aria-pressed="true">자동</button><button data-act="theme" data-v="light" aria-pressed="false">밝게</button><button data-act="theme" data-v="dark" aria-pressed="false">어둡게</button></div>
     </div>
     <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>내역</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
@@ -585,7 +586,7 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 /* 저장용 원본: 화면이 그려지기 전의 문서를 그대로 보관 */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* 버전 표기: major.minor.patch (큰 구조 변경 . 기능 추가 . 작은 수정) */
-const APP_VERSION = '0.18.0';
+const APP_VERSION = '0.19.0';
 /* ============ 분류 정의 ============ */
 const CATS = {
   e: [
@@ -1320,11 +1321,11 @@ function fixedStatus(ym){
 }
 function rowHtml(x){
   const c = CAT[x.c] || {i:'•',n:x.c};
-  if (isPoint(x)) return `<li class="row ptrow" data-edit="${x.id}" data-ym="${ymOf(x.d)}" tabindex="0"><span class="ic" aria-hidden="true">${c.i}</span><span class="mm"><b>${esc(x.m||c.n)}</b><span>${esc(c.n)} · <span class="tag pt">🅿 포인트 · 계산 제외</span>${whoTag(x)}</span></span><span class="am num ptam">${won(Math.abs(x.a))}P</span></li>`;
+  if (isPoint(x)) return `<li class="row ptrow" data-edit="${x.id}" data-ym="${ymOf(x.d)}" tabindex="0"><span class="ic" aria-hidden="true">${c.i}</span><span class="mm"><b>${esc(x.m||c.n)}</b><span>${esc(c.n)}${x.w?` · 🏪 ${esc(x.w)}`:''} · <span class="tag pt">🅿 포인트 · 계산 제외</span>${whoTag(x)}</span></span><span class="am num ptam">${won(Math.abs(x.a))}P</span></li>`;
   const sign = x.t==='i' ? '+' : x.t==='x' ? '' : '−';
   const cls = x.t==='i' ? 'inc' : x.t==='x' ? 'muted' : (CAT[x.c]||{}).g==='saving' ? 'sav' : 'exp';
   const amt = x.a<0 && x.t==='e' ? `+${won(-x.a)}` : `${sign}${won(Math.abs(x.a))}`;
-  return `<li class="row" data-edit="${x.id}" data-ym="${ymOf(x.d)}" tabindex="0"><span class="ic" aria-hidden="true">${c.i}</span><span class="mm"><b>${esc(x.m||c.n)}</b><span>${c.n} · ${esc(payLabel(x))}${x.f?'<span class="tag">고정</span>':''}${x.t==='x'?'<span class="tag">이체</span>':''}${x.a<0&&x.t==='e'?'<span class="tag">환급·할인</span>':''}${whoTag(x)}</span></span><span class="am num ${cls}">${amt}</span></li>`;
+  return `<li class="row" data-edit="${x.id}" data-ym="${ymOf(x.d)}" tabindex="0"><span class="ic" aria-hidden="true">${c.i}</span><span class="mm"><b>${esc(x.m||c.n)}</b><span>${c.n}${x.w?` · 🏪 ${esc(x.w)}`:''} · ${esc(payLabel(x))}${x.f?'<span class="tag">고정</span>':''}${x.t==='x'?'<span class="tag">이체</span>':''}${x.a<0&&x.t==='e'?'<span class="tag">환급·할인</span>':''}${whoTag(x)}</span></span><span class="am num ${cls}">${amt}</span></li>`;
 }
 
 /* ---------- 대시보드 (엑셀 첫 장처럼 한 달을 한 화면에) ---------- */
@@ -1413,7 +1414,7 @@ function applyFilters(list){
   if (f==='live') list = list.filter(x=>x.t==='e' && LIVE.includes(x.c)); if (f==='fixed') list = list.filter(x=>x.f);
   if (f==='x') list = list.filter(x=>x.t==='x');
   if (f==='point') list = list.filter(isPoint);
-  if (q) list = list.filter(x => (x.m||'').includes(q) || (CAT[x.c]||{n:''}).n.includes(q));
+  if (q) list = list.filter(x => (x.m||'').includes(q) || (x.w||'').includes(q) || (CAT[x.c]||{n:''}).n.includes(q));
   return list;
 }
 function sheetItems(){
@@ -1450,6 +1451,7 @@ async function inlineSave(el){
     if (!n){ toast('금액은 0보다 커야 해요. 지우려면 🗑를 누르세요.'); el.value = (it.a<0?'-':'')+won(Math.abs(it.a)); return; }
     nx.a = neg ? -n : n; }
   else if (f==='m') nx.m = el.value.trim();
+  else if (f==='w'){ const v = el.value.trim(); if (v) nx.w = v; else delete nx.w; }
   else if (f==='c') nx.c = el.value;
   else if (f==='p'){ if (el.value.startsWith('card:')){ nx.p='card'; nx.card=el.value.slice(5); } else { nx.p=el.value; delete nx.card; } }
   else if (f==='d'){ if (!/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ el.value = it.d; return; } nx.d = el.value; }
@@ -1464,7 +1466,7 @@ function listToolbar(){
   const filters = [['all','전체'],['e','지출'],['i','수입'],['live','생활비'],['fixed','고정'],['x','이체'],['point','🅿 포인트']];
   return `<div class="toolbar">
     <div class="seg" role="group" aria-label="보기 방식">${[['list','목록'],['cal','달력'],['sheet','시트']].map(([k,n])=>`<button data-act="listMode" data-v="${k}" aria-pressed="${V.listMode===k}">${n}</button>`).join('')}</div>
-    <input class="search" type="search" placeholder="내용·분류 검색" value="${esc(V.q)}" data-input="q" aria-label="검색">
+    <input class="search" type="search" placeholder="내용·사용처·분류 검색" value="${esc(V.q)}" data-input="q" aria-label="검색">
   </div>
   <div class="chips" style="margin-bottom:12px">${filters.map(([k,n])=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${V.filter===k}">${n}</button>`).join('')}${V.payF?`<button class="chip payf" data-act="payFClear" title="결제수단 필터 해제">${esc(payKeyName(V.payF))}만 보기 ✕</button>`:''}</div>`;
 }
@@ -1478,11 +1480,11 @@ function viewSheet(){
     <h2>입력 내역 시트<span class="aside"><span class="seg" role="group" aria-label="기간">${[['month','이 달'],['all','전체 기간']].map(([k,n])=>`<button data-act="sheetScope" data-v="${k}" aria-pressed="${V.sheetScope===k}">${n}</button>`).join('')}</span></span></h2>
     ${selBar(list)}
     ${list.length ? `<div class="tbl-wrap sheetwrap"><table class="t sheet-tbl">
-      <thead><tr><th class="ck"><span class="sr">선택</span></th><th>날짜</th><th>종류</th><th>분류</th><th>내용</th><th>금액</th><th>결제</th><th>고정</th><th>등록자</th><th><span class="sr">동작</span></th></tr></thead>
+      <thead><tr><th class="ck"><span class="sr">선택</span></th><th>날짜</th><th>종류</th><th>분류</th><th>내용</th><th>사용처</th><th>금액</th><th>결제</th><th>고정</th><th>등록자</th><th><span class="sr">동작</span></th></tr></thead>
       <tbody>${list.map(x=>{ const c = CAT[x.c]||{i:'•',n:x.c}; const d = parse(x.d); const on = V.sel.has(x.id);
         const cls = x.t==='i'?'inc':x.t==='x'?'muted':(c.g==='saving'?'sav':'exp');
-        return `<tr data-row="${x.id}" class="${on?'on':''}"><td class="ck"><input type="checkbox" data-check="${x.id}" ${on?'checked':''} aria-label="${esc(x.m||c.n)} 선택"></td><td><input type="date" class="date-in" data-fid="${fid(x,'d')}" value="${x.d}" aria-label="날짜" ${dis}> <span class="faint">${WD[d.getDay()]}</span></td><td>${T[x.t]}</td><td>${catSel(x)}</td><td>${memoIn(x)}</td><td>${amtIn(x)}</td><td><select class="cat-in" data-fid="${fid(x,'p')}" aria-label="결제" ${dis}>${payOptions(x)}</select></td><td>${x.t==='e'?`<input type="checkbox" data-fid="${fid(x,'f')}" ${x.f?'checked':''} aria-label="고정지출" ${dis}>`:''}</td><td>${whoTag(x)||'<span class="faint">—</span>'}</td><td class="acts"><button class="iconbtn" data-edit="${x.id}" data-ym="${ymOf(x.d)}" aria-label="자세히 고치기" title="자세히 고치기">✎</button><button class="iconbtn" data-act="delOne" data-v="${x.id}" aria-label="지우기" title="지우기" ${dis}>🗑</button></td></tr>`; }).join('')}</tbody>
-      <tfoot><tr><td></td><td colspan="4">${scopeName} · ${list.length}건</td><td class="num" colspan="5" style="text-align:left">지출 <span class="exp">${won(s.exp+s.saving)}</span>${s.inc?` · 수입 <span class="inc">${won(s.inc)}</span>`:''}</td></tr></tfoot>
+        return `<tr data-row="${x.id}" class="${on?'on':''}"><td class="ck"><input type="checkbox" data-check="${x.id}" ${on?'checked':''} aria-label="${esc(x.m||c.n)} 선택"></td><td><input type="date" class="date-in" data-fid="${fid(x,'d')}" value="${x.d}" aria-label="날짜" ${dis}> <span class="faint">${WD[d.getDay()]}</span></td><td>${T[x.t]}</td><td>${catSel(x)}</td><td>${memoIn(x)}</td><td><input class="memo-in place-in" data-ko lang="ko" data-fid="${fid(x,'w')}" value="${esc(x.w||'')}" placeholder="—" aria-label="사용처" ${dis}></td><td>${amtIn(x)}</td><td><select class="cat-in" data-fid="${fid(x,'p')}" aria-label="결제" ${dis}>${payOptions(x)}</select></td><td>${x.t==='e'?`<input type="checkbox" data-fid="${fid(x,'f')}" ${x.f?'checked':''} aria-label="고정지출" ${dis}>`:''}</td><td>${whoTag(x)||'<span class="faint">—</span>'}</td><td class="acts"><button class="iconbtn" data-edit="${x.id}" data-ym="${ymOf(x.d)}" aria-label="자세히 고치기" title="자세히 고치기">✎</button><button class="iconbtn" data-act="delOne" data-v="${x.id}" aria-label="지우기" title="지우기" ${dis}>🗑</button></td></tr>`; }).join('')}</tbody>
+      <tfoot><tr><td></td><td colspan="5">${scopeName} · ${list.length}건</td><td class="num" colspan="5" style="text-align:left">지출 <span class="exp">${won(s.exp+s.saving)}</span>${s.inc?` · 수입 <span class="inc">${won(s.inc)}</span>`:''}</td></tr></tfoot>
     </table></div>` : `<div class="empty">${V.q||V.filter!=='all'?'조건에 맞는 내역이 없어요.':`${scopeName}에 입력한 내역이 없어요.`}</div>`}
     <p class="note">칸을 눌러 날짜·분류·내용·금액을 바로 고칠 수 있어요(다른 칸으로 옮기거나 Enter를 누르면 반영). 빈 곳을 누르면 줄이 선택되고, 🗑는 한 줄만 지워요. 지운 뒤 잠깐 나타나는 [되돌리기]로 복구할 수 있어요.</p>
   </section>`;
@@ -2040,26 +2042,26 @@ function openSheet(item, presetDate){
 }
 function closeSheet(){ document.getElementById('overlay').classList.remove('open'); F=null; }
 /* ── 내용 자동완성: 예전에 입력한 내용을 글자 몇 개로 찾아 줌 ── */
-const AC = { list:[], idx:-1, index:null };
-function memoIndex(){
+const AC = { list:[], idx:-1, field:'m', index:{} };
+const AC_EL = { m:{inp:'fMemo', box:'acList'}, w:{inp:'fPlace', box:'acListW'} };
+function acIndex(f){
   const m = new Map();
   for (const x of Object.values(S.months).flat()){
-    if (!x.m || x.t !== F.t) continue;
-    const k = x.m.trim(); if (!k) continue;
-    const o = m.get(k) || { m:k, n:0, d:'', ts:0 };
+    const v = (x[f]||'').trim(); if (!v || x.t !== F.t) continue;
+    const o = m.get(v) || { v, n:0, d:'', ts:0 };
     o.n++;
     const t = Math.max(x.u||0, x.ts||0);
-    if (x.d > o.d || (x.d === o.d && t > o.ts)){ o.d = x.d; o.ts = t; o.a = x.a; o.c = x.c; o.p = x.p; o.card = x.card; }
-    m.set(k, o);
+    if (x.d > o.d || (x.d === o.d && t > o.ts)){ o.d = x.d; o.ts = t; o.c = x.c; }
+    m.set(v, o);
   }
   return [...m.values()];
 }
-function acSearch(q){
+function acSearch(q, f){
   q = (q||'').trim().toLowerCase(); if (!q) return [];
-  const idx = AC.index || (AC.index = memoIndex());
+  const idx = AC.index[f] || (AC.index[f] = acIndex(f));
   const hit = [];
   for (const o of idx){
-    const k = o.m.toLowerCase(); const pos = k.indexOf(q);
+    const k = o.v.toLowerCase(); const pos = k.indexOf(q);
     if (pos < 0 || k === q) continue;
     hit.push({ ...o, rank: pos === 0 ? 0 : 1 });
   }
@@ -2067,33 +2069,38 @@ function acSearch(q){
   return hit.slice(0, 8);
 }
 function acRender(){
-  const box = document.getElementById('acList'), inp = document.getElementById('fMemo'); if (!box || !inp) return;
-  if (!AC.list.length){ box.hidden = true; inp.setAttribute('aria-expanded','false'); return; }
-  const q = inp.value.trim();
-  const hl = t => { const i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : esc(t.slice(0,i)) + '<mark>' + esc(t.slice(i, i+q.length)) + '</mark>' + esc(t.slice(i+q.length)); };
-  box.innerHTML = AC.list.map((o,i)=>{ const c = CAT[o.c] || {i:'•', n:''};
-    return `<div class="ac-item ${i===AC.idx?'on':''}" role="option" id="ac${i}" aria-selected="${i===AC.idx}" data-act="acPick" data-i="${i}">
-      <span class="ac-ic" aria-hidden="true">${c.i}</span><span class="ac-m">${hl(o.m)}</span>
-      <span class="ac-meta">${esc(c.n)} · ${+o.d.slice(5,7)}/${+o.d.slice(8)}${o.n>1?` · ${o.n}회`:''}</span></div>`; }).join('');
-  box.hidden = false; inp.setAttribute('aria-expanded','true');
-  inp.setAttribute('aria-activedescendant', AC.idx >= 0 ? 'ac'+AC.idx : '');
+  for (const [f, ids] of Object.entries(AC_EL)){
+    const box = document.getElementById(ids.box), inp = document.getElementById(ids.inp); if (!box || !inp) continue;
+    if (f !== AC.field || !AC.list.length){ box.hidden = true; inp.setAttribute('aria-expanded','false'); continue; }
+    const q = inp.value.trim();
+    const hl = t => { const i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : esc(t.slice(0,i)) + '<mark>' + esc(t.slice(i, i+q.length)) + '</mark>' + esc(t.slice(i+q.length)); };
+    box.innerHTML = AC.list.map((o,i)=>{ const c = CAT[o.c] || {i:'•', n:''};
+      return `<div class="ac-item ${i===AC.idx?'on':''}" role="option" id="ac${f}${i}" aria-selected="${i===AC.idx}" data-act="acPick" data-i="${i}">
+        <span class="ac-ic" aria-hidden="true">${c.i}</span><span class="ac-m">${hl(o.v)}</span>
+        <span class="ac-meta">${esc(c.n)} · ${+o.d.slice(5,7)}/${+o.d.slice(8)}${o.n>1?` · ${o.n}회`:''}</span></div>`; }).join('');
+    box.hidden = false; inp.setAttribute('aria-expanded','true');
+    inp.setAttribute('aria-activedescendant', AC.idx >= 0 ? `ac${f}${AC.idx}` : '');
+  }
 }
 function acClose(){ AC.list = []; AC.idx = -1; acRender(); }
 function acPick(i){
   const o = AC.list[i]; if (!o || !F) return;
+  const f = AC.field;
   syncForm();
-  F.m = o.m;                                                    // 내용
+  F[f] = o.v;                                                   // 내용 또는 사용처
   if (CATS[F.t].some(c=>c.k===o.c)) F.c = o.c;                  // 분류만 지난번과 같게 (금액·결제수단·카드는 그대로)
   AC.list = []; AC.idx = -1;
   drawSheet();
-  const amt = document.getElementById('fAmt'); if (amt){ amt.focus(); if (amt.value) amt.select(); }
+  // 다음 칸으로: 내용을 고르면 사용처, 사용처를 고르면 금액
+  const next = f === 'm' ? document.getElementById('fPlace') : document.getElementById('fAmt');
+  if (next){ next.focus(); if (next.value && next.id === 'fAmt') next.select(); }
 }
 function suggestions(){
   const freq = {}; Object.values(S.months).flat().forEach(x=>{ if (x.c===F.c && x.m){ const k=x.m.trim(); const o=freq[k]=freq[k]||{n:0,a:x.a,d:''}; o.n++; if (x.d>o.d){o.d=x.d;o.a=x.a;} } });
   return Object.entries(freq).sort((a,b)=>b[1].n-a[1].n || b[1].d.localeCompare(a[1].d)).slice(0,8);
 }
 function drawSheet(){
-  AC.index = null; AC.list = []; AC.idx = -1;
+  AC.index = {}; AC.list = []; AC.idx = -1;
   const cats = CATS[F.t]; if (!cats.find(c=>c.k===F.c)) F.c = cats[0].k;
   const sug = suggestions(); const dd = parse(F.d);
   document.getElementById('sheet').innerHTML = `
@@ -2111,6 +2118,7 @@ function drawSheet(){
     <p class="note" style="margin:0">추가한 항목은 설정 › 생활비 예산에도 바로 생겨요.</p>
   </div>`:''}
   <div class="field"><label for="fMemo">내용</label><div class="acwrap"><input id="fMemo" data-ko type="text" autocomplete="off" lang="ko" placeholder="예: 우유, 달걀외 (한두 글자만 쳐도 예전 내용이 떠요)" value="${esc(F.m)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acList"><button type="button" class="kobtn" data-act="koToggle" title="영문 자판으로 쳐도 한글로 입력 (눌러서 끄기/켜기)" aria-pressed="${koOn()}">${koOn()?'가':'A'}</button><div class="ac-list" id="acList" role="listbox" hidden></div></div></div>
+  <div class="field"><label for="fPlace">사용처</label><div class="acwrap"><input id="fPlace" data-ko type="text" autocomplete="off" lang="ko" placeholder="가맹점 (예: 이마트, 쿠팡) · 선택" value="${esc(F.w||'')}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acListW"><button type="button" class="kobtn" data-act="koToggle" title="영문 자판으로 쳐도 한글로 입력 (눌러서 끄기/켜기)" aria-pressed="${koOn()}">${koOn()?'가':'A'}</button><div class="ac-list" id="acListW" role="listbox" hidden></div></div></div>
   ${sug.length?`<div class="sugg" aria-label="자주 쓴 내용">${sug.map(([m,o])=>`<button data-act="fSug" data-m="${esc(m)}" data-a="${o.a}">${esc(m)} <span class="faint num">${man(o.a)}</span></button>`).join('')}</div>`:''}
   <div class="field"><label for="fDate">날짜</label><div class="datewrap"><input id="fDate" type="date" value="${F.d}"><span class="muted" style="width:20px">${WD[dd.getDay()]}</span><button class="chip" data-act="fDay" data-v="0" aria-pressed="${F.d===today()}">오늘</button><button class="chip" data-act="fDay" data-v="-1" aria-pressed="${F.d===iso(addDays(new Date(),-1))}">어제</button></div></div>
   <div class="field"><label>결제</label><div class="chips">${Object.entries(PAY).filter(([k])=>k!=='point' || F.t==='e').map(([k,n])=>`<button class="chip ${k==='point'?'chip-pt':''}" data-act="fPay" data-v="${k}" aria-pressed="${F.p===k}">${k==='point'?'🅿 ':''}${n}</button>`).join('')}
@@ -2128,7 +2136,7 @@ function readAmt(){
   const raw = (document.getElementById('fAmt')||{value:''}).value; const neg = raw.trim().startsWith('-');
   const n = parseInt(raw.replace(/[^0-9]/g,''),10); return isNaN(n) ? '' : (neg?-n:n);
 }
-function syncForm(){ if (!F) return; const nn=document.getElementById('ncName'); if (nn){ F.newName = nn.value; F.newSec = document.getElementById('ncSec').value; F.newBud = parseInt((document.getElementById('ncBud').value||'').replace(/[^0-9]/g,''),10)||0; } F.a = readAmt(); const m=document.getElementById('fMemo'); if (m) F.m = m.value; const d=document.getElementById('fDate'); if (d&&d.value) F.d=d.value; const fx=document.getElementById('fFix'); F.f = fx&&fx.checked?1:0; }
+function syncForm(){ if (!F) return; const nn=document.getElementById('ncName'); if (nn){ F.newName = nn.value; F.newSec = document.getElementById('ncSec').value; F.newBud = parseInt((document.getElementById('ncBud').value||'').replace(/[^0-9]/g,''),10)||0; } F.a = readAmt(); const m=document.getElementById('fMemo'); if (m) F.m = m.value; const w=document.getElementById('fPlace'); if (w) F.w = w.value; const d=document.getElementById('fDate'); if (d&&d.value) F.d=d.value; const fx=document.getElementById('fFix'); F.f = fx&&fx.checked?1:0; }
 async function sheetAddCat(){
   syncForm();
   const name = (F.newName||'').trim();
@@ -2145,7 +2153,7 @@ async function sheetAddCat(){
 async function saveForm(more){
   syncForm();
   if (F.a==='' || F.a===0){ toast('금액을 입력해 주세요.'); document.getElementById('fAmt').focus(); return; }
-  const item = {id:F.id, d:F.d, t:F.t, c:F.c, a:F.a, m:(F.m||'').trim(), p:F.p, ts: F.editing ? (F.ts||Date.now()) : Date.now()}; if (F.t==='e' && F.f) item.f=1;
+  const item = {id:F.id, d:F.d, t:F.t, c:F.c, a:F.a, m:(F.m||'').trim(), ...((F.w||'').trim() ? {w:F.w.trim()} : {}), p:F.p, ts: F.editing ? (F.ts||Date.now()) : Date.now()}; if (F.t==='e' && F.f) item.f=1;
   if (F.src) item.src = F.src;
   if (F.t==='e' && F.p==='card' && F.card) item.card = F.card;
   if (F.editing){ if (F.ip) item.ip = F.ip; if (ME.ip){ item.eip = ME.ip; item.ets = Date.now(); } }
@@ -2188,7 +2196,7 @@ function offerFile(filename, text, mime){
 function exportCsv(){
   const all = Object.values(S.months).flat().sort((a,b)=>a.d.localeCompare(b.d));
   const T = {e:'지출',i:'수입',x:'이체'};
-  const lines = [['날짜','종류','분류','내용','금액','결제','카드','고정','등록자'].join(',')].concat(all.map(x=>[x.d,T[x.t],(CAT[x.c]||{n:x.c}).n,`"${(x.m||'').replace(/"/g,'""')}"`,x.a,PAY[x.p]||'',`"${x.card?cardName(x.card).replace(/"/g,'""'):''}"`,x.f?'Y':'',`"${x.ip?ipName(x.ip):''}"`].join(',')));
+  const lines = [['날짜','종류','분류','내용','사용처','금액','결제','카드','고정','등록자'].join(',')].concat(all.map(x=>[x.d,T[x.t],(CAT[x.c]||{n:x.c}).n,`"${(x.m||'').replace(/"/g,'""')}"`,`"${(x.w||'').replace(/"/g,'""')}"`,x.a,PAY[x.p]||'',`"${x.card?cardName(x.card).replace(/"/g,'""'):''}"`,x.f?'Y':'',`"${x.ip?ipName(x.ip):''}"`].join(',')));
   offerFile(`Rhyme_${V.ym.slice(0,4)}.csv`, '\uFEFF'+lines.join('\n'), 'text/csv');
 }
 function exportJson(){ offerFile(`Rhyme_백업_${today()}.json`, JSON.stringify({version:1, months:S.months, settings:S.settings}), 'application/json'); }
@@ -2396,7 +2404,8 @@ document.addEventListener('click', async e => {
     case 'fDay': syncForm(); F.d = iso(addDays(new Date(), +v)); drawSheet(); break;
     case 'acPick': acPick(+b.dataset.i); break;
     case 'koToggle': { localStorageSet(KO_OFF_KEY, koOn() ? '1' : '0'); b.textContent = koOn() ? '가' : 'A'; b.setAttribute('aria-pressed', koOn());
-      toast(koOn() ? '가: 영문 자판으로 쳐도 한글로 들어가요.' : 'A: 친 그대로(영문) 들어가요.'); const m = document.getElementById('fMemo'); if (m) m.focus(); break; }
+      document.querySelectorAll('.kobtn').forEach(k => { k.textContent = koOn() ? '가' : 'A'; k.setAttribute('aria-pressed', koOn()); });
+      toast(koOn() ? '가: 영문 자판으로 쳐도 한글로 들어가요.' : 'A: 친 그대로(영문) 들어가요.'); const m = b.parentElement && b.parentElement.querySelector('input'); if (m) m.focus(); break; }
     case 'fSug': syncForm(); F.m = b.dataset.m; if (F.a==='' ) F.a = +b.dataset.a; drawSheet(); break;
     case 'qAdd': syncForm(); F.a = (+F.a||0) + (+v); drawSheet(); break;
     case 'qNeg': syncForm(); F.a = -(+F.a||0) || ''; drawSheet(); break;
@@ -2406,7 +2415,7 @@ document.addEventListener('click', async e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.target && e.target.id === 'fMemo' && AC.list.length){
+  if (e.target && (e.target.id === 'fMemo' || e.target.id === 'fPlace') && AC.list.length){
     if (e.key === 'ArrowDown'){ e.preventDefault(); e.stopImmediatePropagation(); AC.idx = (AC.idx + 1) % AC.list.length; acRender(); return; }
     if (e.key === 'ArrowUp'){ e.preventDefault(); e.stopImmediatePropagation(); AC.idx = AC.idx <= 0 ? AC.list.length - 1 : AC.idx - 1; acRender(); return; }
     if (e.key === 'Enter' && !e.isComposing && AC.idx >= 0){ e.preventDefault(); e.stopImmediatePropagation(); acPick(AC.idx); return; }
@@ -2425,7 +2434,7 @@ document.addEventListener('keydown', e => {
   if (e.key==='Enter' && e.target.closest('.addcard')){ e.preventDefault(); document.querySelector('[data-act="cardAdd"]').click(); return; }
   if (e.key==='Enter' && e.target.closest('.addcat')){ e.preventDefault(); document.querySelector('[data-act="catAdd"]').click(); return; }
   if (e.key==='Enter' && F && e.target.closest('.sheet-add')){ e.preventDefault(); sheetAddCat(); return; }
-  if (e.key==='Enter' && F && e.target.matches('#fAmt,#fMemo')){ e.preventDefault(); saveForm(false); }
+  if (e.key==='Enter' && F && e.target.matches('#fAmt,#fMemo,#fPlace')){ e.preventDefault(); saveForm(false); }
   if (e.key==='Enter' && e.target.dataset && e.target.dataset.fid && e.target.tagName==='INPUT'){ e.preventDefault(); e.target.blur(); }
   if (e.key==='Escape' && e.target.dataset && e.target.dataset.fid){ const [id,f]=e.target.dataset.fid.split('|'); const it=findItem(id); if (id.startsWith('cat:')){ render(); return; } if (it && f==='a') e.target.value=(it.a<0?'-':'')+won(Math.abs(it.a)); else if (it && f==='m') e.target.value=it.m||''; e.target.blur(); }
   if (e.key==='Enter' && e.target.matches('[data-edit]')) e.target.click();
@@ -2433,7 +2442,7 @@ document.addEventListener('keydown', e => {
 document.getElementById('overlay').addEventListener('click', e => { if (e.target.id==='overlay') closeSheet(); });
 document.getElementById('iconOverlay').addEventListener('click', e => { if (e.target.id==='iconOverlay') closeIconPicker(); });
 document.addEventListener('input', e => {
-  if (e.target.id==='fMemo' && F){ AC.list = acSearch(e.target.value); AC.idx = -1; acRender(); }
+  if ((e.target.id==='fMemo' || e.target.id==='fPlace') && F){ AC.field = e.target.id==='fMemo' ? 'm' : 'w'; AC.list = acSearch(e.target.value, AC.field); AC.idx = -1; acRender(); }
   if (e.target.id==='fAmt'){ const el=e.target; const neg = el.value.trim().startsWith('-'); const n = el.value.replace(/[^0-9]/g,''); el.value = n ? (neg?'-':'') + Number(n).toLocaleString('ko-KR') : (neg?'-':''); }
   if (e.target.classList.contains('amt-in')){ const el=e.target; const neg = el.value.trim().startsWith('-'); const n = el.value.replace(/[^0-9]/g,''); el.value = n ? (neg?'-':'') + Number(n).toLocaleString('ko-KR') : (neg?'-':''); return; }
   if (e.target.matches('[data-budget],[data-money],.fxedit [data-k="a"]')){ const n=e.target.value.replace(/[^0-9]/g,''); e.target.value = n?Number(n).toLocaleString('ko-KR'):''; }
