@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rhyme v0.21.0</title>
+<title>Rhyme v0.22.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -210,7 +210,7 @@ main{max-width:1080px;margin:0 auto;padding:16px 16px 96px}
 .cal .dc .d{font-size:12px;font-weight:500;text-align:left}
 .cal .dc.today .d{color:var(--brand-text);font-weight:700}
 .cal .dc[aria-pressed="true"]{outline:2px solid var(--brand);outline-offset:-2px}
-.cal .dc .e,.cal .dc .i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .dc .e,.cal .dc .i,.cal .dc .f{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:520px){.cal .dc{min-height:58px;font-size:10px;padding:3px}}
 
 /* tables */
@@ -586,13 +586,18 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 .cpick{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer}
 .cpick input{width:36px;height:30px;border:1px solid var(--rule-strong);border-radius:8px;padding:2px;background:var(--surface);cursor:pointer}
 .dsnote{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+/* 고정지출 금액: 테마와 상관없이 항상 초록 (수입 파랑과 구분) */
+:root{--fixc:#2E9E5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fixc:#7BD69A}}
+:root[data-theme="dark"]{--fixc:#7BD69A}
+.fixc{color:var(--fixc)}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <div class="brandbox">
-      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.21.0</span></div>
+      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.22.0</span></div>
       <div class="brandrow2"><div class="themesw" role="group" aria-label="화면 밝기"><button data-act="theme" data-v="auto" aria-pressed="true">자동</button><button data-act="theme" data-v="light" aria-pressed="false">밝게</button><button data-act="theme" data-v="dark" aria-pressed="false">어둡게</button></div><button class="designbtn" id="designBtn" data-act="design" aria-expanded="false" aria-controls="dsgn">🎨 디자인</button></div>
     </div>
     <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>내역</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
@@ -623,7 +628,7 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 /* 저장용 원본: 화면이 그려지기 전의 문서를 그대로 보관 */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* 버전 표기: major.minor.patch (큰 구조 변경 . 기능 추가 . 작은 수정) */
-const APP_VERSION = '0.21.0';
+const APP_VERSION = '0.22.0';
 /* ============ 분류 정의 ============ */
 const CATS = {
   e: [
@@ -1253,7 +1258,7 @@ function weekStartOf(d){ const ws = +S.settings.weekStart||0; const x = new Date
 
 /* ============ 화면 상태 ============ */
 const now = new Date();
-const V = { view:'home', ym: iso(now).slice(0,7), rep:'month', weekAnchor: iso(now), listMode:'list', filter:'all', q:'', selDay:null, sheetScope:'all', sel:new Set(), catSel:new Set(), listEdit:false };
+const V = { view:'home', ym: iso(now).slice(0,7), rep:'month', weekAnchor: iso(now), listMode:'cal', filter:'all', q:'', selDay:null, sheetScope:'all', sel:new Set(), catSel:new Set(), listEdit:false };
 const charts = {};
 function killCharts(){ for (const k in charts){ try{charts[k].destroy();}catch(e){} delete charts[k]; } }
 
@@ -1300,7 +1305,6 @@ function viewHome(){
     heroBig = `${won(s.live)}<small>원 / 예산 ${man(bud)}</small>`;
     heroSub = remain>=0 ? `예산보다 ${wonU(remain)} 덜 썼어요` : `예산보다 ${wonU(-remain)} 더 썼어요`;
   }
-  const recent = list.slice().sort((a,b)=> b.d.localeCompare(a.d) || (b.ts||0)-(a.ts||0)).slice(0,6);
   const fx = fixedStatus(V.ym);
   return `
   ${S.readOnly ? `<p class="note" style="margin:0 0 12px">보기 전용이에요. 입력하려면 소유자에게 편집 권한을 요청하세요.</p>`:''}
@@ -1321,16 +1325,6 @@ function viewHome(){
         <div class="kpi"><span>남은 돈</span><b class="num">${s.inc? man(s.left) : '—'}</b></div>
       </div>
       ${s.pointN ? `<div class="ptline">🅿 이번 달 포인트 결제 ${s.pointN}건 · ${won(s.point)}P <span class="faint">(기록용 · 합계에 넣지 않음)</span></div>` : ''}
-    </section>
-    <section class="panel">
-      <h2>분류별 예산<button class="linkbtn aside" data-nav="settings" data-focus="budget">예산 바꾸기</button></h2>
-      ${LIVE.map(k=>budRow(k, s.byCat[k]||0, mb(k))).join('')}
-    </section>
-  </div>
-  <div class="grid two" style="margin-top:16px">
-    <section class="panel">
-      <h2>최근 내역<button class="linkbtn aside" data-nav="list">전체 보기</button></h2>
-      ${recent.length ? `<ul class="ledger">${recent.map(rowHtml).join('')}</ul>` : `<div class="empty">아직 이 달의 내역이 없어요.<br><button class="btn primary" data-act="add">첫 내역 입력하기</button></div>`}
     </section>
     <section class="panel">
       <h2>이번 달 고정지출<span class="aside num">${fx.done}/${fx.rows.length} 기록</span></h2>
@@ -1463,7 +1457,7 @@ function listItems(){
   if (V.listMode==='cal' && V.selDay) list = list.filter(x=>x.d===V.selDay);
   return list.sort((a,b)=> b.d.localeCompare(a.d) || (b.ts||0)-(a.ts||0));
 }
-const selectableItems = () => V.listMode==='sheet' ? sheetItems() : listItems();
+const selectableItems = () => listItems();
 function selBar(list){
   const dis = S.readOnly?'disabled':'';
   return `<div class="sheetbar">
@@ -1502,7 +1496,6 @@ async function inlineSave(el){
 function listToolbar(){
   const filters = [['all','전체'],['e','지출'],['i','수입'],['live','생활비'],['fixed','고정'],['x','이체'],['point','🅿 포인트']];
   return `<div class="toolbar">
-    <div class="seg" role="group" aria-label="보기 방식">${[['list','목록'],['cal','달력'],['sheet','시트']].map(([k,n])=>`<button data-act="listMode" data-v="${k}" aria-pressed="${V.listMode===k}">${n}</button>`).join('')}</div>
     <input class="search" type="search" placeholder="내용·사용처·분류 검색" value="${esc(V.q)}" data-input="q" aria-label="검색">
   </div>
   <div class="chips" style="margin-bottom:12px">${filters.map(([k,n])=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${V.filter===k}">${n}</button>`).join('')}${V.payF?`<button class="chip payf" data-act="payFClear" title="결제수단 필터 해제">${esc(payKeyName(V.payF))}만 보기 ✕</button>`:''}</div>`;
@@ -1546,8 +1539,14 @@ async function removeItems(items){
     }});
   } catch(e){ writeError(e); }
 }
+function defaultDay(){
+  if (V.ym === today().slice(0,7)) return today();
+  const ds = itemsOf(V.ym).map(x=>x.d).sort();
+  return ds.length ? ds[ds.length-1] : `${V.ym}-01`;
+}
 function viewList(){
-  if (V.listMode==='sheet') return viewSheet();
+  V.listMode = 'cal';
+  if (V.selDay === null || V.selDay === undefined || (V.selDay && ymOf(V.selDay) !== V.ym)) V.selDay = defaultDay();
   const f = V.filter, q = V.q.trim();
   const list = listItems(); const ids = new Set(list.map(x=>x.id));
   for (const id of [...V.sel]) if (!ids.has(id)) V.sel.delete(id);
@@ -1564,23 +1563,23 @@ function viewList(){
     ${list.length ? Object.keys(groups).map(d => {
       const g = groups[d], ds = summarize(g), dd = parse(d);
       return `<div class="day"><div class="day-h"><b>${dd.getDate()}일</b><span>${WD[dd.getDay()]}요일</span><span class="tot num">${ds.exp+ds.saving?`<span class="exp">−${won(ds.exp+ds.saving)}</span>`:''}${ds.inc?` <span class="inc">+${won(ds.inc)}</span>`:''}</span></div><ul class="ledger">${g.map(ed?rowEditHtml:rowHtml).join('')}</ul></div>`;
-    }).join('') : `<div class="empty">${q||f!=='all'?'조건에 맞는 내역이 없어요.':'이 달에 입력한 내역이 없어요.'}<br><button class="btn primary" data-act="add">내역 입력하기</button></div>`}
+    }).join('') : `<div class="empty">${q||f!=='all'?'조건에 맞는 내역이 없어요.':V.selDay?'이 날 입력한 내역이 없어요.':'이 달에 입력한 내역이 없어요.'}<br><button class="btn primary" data-act="add">내역 입력하기</button></div>`}
   </section>`;
 }
 function calendarHtml(){
   const [y,m] = V.ym.split('-').map(Number); const first = new Date(y,m-1,1);
   const ws = +S.settings.weekStart||0; const start = weekStartOf(first);
   const list = itemsOf(V.ym); const byDay = {};
-  list.forEach(x => { if (!counted(x)) return; const o = byDay[x.d] = byDay[x.d]||{e:0,i:0}; if (x.t==='i') o.i+=x.a; else if (x.t==='e') o.e+=x.a; });
+  list.forEach(x => { if (!counted(x)) return; const o = byDay[x.d] = byDay[x.d]||{e:0,i:0,f:0}; if (x.t==='i') o.i+=x.a; else if (x.t==='e'){ if (x.f) o.f+=x.a; else o.e+=x.a; } });
   let cells = ''; const td = today();
   for (let i=0;i<42;i++){
     const d = addDays(start,i); const k = iso(d); const inM = d.getMonth()===m-1;
     if (i>=35 && !inM && d.getDay()===ws) break;
     const o = byDay[k];
-    cells += `<button class="dc ${inM?'':'out'} ${k===td?'today':''}" data-act="selDay" data-v="${k}" aria-pressed="${V.selDay===k}" ${inM?'':'tabindex="-1"'}><span class="d">${d.getDate()}</span>${o&&o.e?`<span class="e exp num">${man(o.e)}</span>`:''}${o&&o.i?`<span class="i inc num">+${man(o.i)}</span>`:''}</button>`;
+    cells += `<button class="dc ${inM?'':'out'} ${k===td?'today':''}" data-act="selDay" data-v="${k}" aria-pressed="${V.selDay===k}" ${inM?'':'tabindex="-1"'}><span class="d">${d.getDate()}</span>${o&&o.e?`<span class="e exp num">${man(o.e)}</span>`:''}${o&&o.f?`<span class="f fixc num" title="고정지출">${man(o.f)}</span>`:''}${o&&o.i?`<span class="i inc num">+${man(o.i)}</span>`:''}</button>`;
   }
   const heads = Array.from({length:7},(_,i)=>`<div class="dh">${WD[(ws+i)%7]}</div>`).join('');
-  return `<section class="panel"><div class="cal">${heads}${cells}</div><p class="note">날짜를 누르면 그날 내역만 보이고, <b>두 번 누르면</b> 그 날짜로 새 내역을 입력할 수 있어요.${V.selDay?' <button class="linkbtn" data-act="selDay" data-v="">한 달 전체 보기</button>':''}</p></section>`;
+  return `<section class="panel"><div class="cal">${heads}${cells}</div><p class="note"><span class="exp">빨강</span> 일반 지출 · <span class="fixc">초록</span> 고정지출 · <span class="inc">파랑</span> 수입. 날짜를 누르면 아래에 그날 내역이 보이고, <b>두 번 누르면</b> 그 날짜로 새 내역을 입력할 수 있어요.${V.selDay?' <button class="linkbtn" data-act="selDay" data-v="">한 달 전체 보기</button>':''}</p></section>`;
 }
 
 /* ---------- 결산 ---------- */
@@ -2438,7 +2437,7 @@ document.addEventListener('click', async e => {
       const t = Date.now();
       if (v && V.lastDayTap && V.lastDayTap.v===v && t - V.lastDayTap.t < 400){ V.lastDayTap = null; V.selDay = v; render(); openSheet(null, v); break; }
       V.lastDayTap = v ? {v, t} : null;
-      V.selDay = v || null; render(); break; }
+      V.selDay = v || ''; render(); break; }
     case 'rep': V.rep = v; render(); break;
     case 'week': { const n=+v; V.weekAnchor = n===0 ? today() : iso(addDays(parse(V.weekAnchor), n)); V.ym = ymOf(V.weekAnchor); render(); break; }
     case 'fxOne': recordFixed([v ?? b.dataset.id]); break;
@@ -2494,7 +2493,7 @@ document.addEventListener('click', async e => {
       await addCard(n, l4); setTimeout(()=>{ const el=document.getElementById('newCardName'); if (el) el.focus(); },0); break; }
     case 'cardDel': await deleteCard(v); break;
     case 'cardUp': case 'cardDown': { const arr = cardsList().slice(); const i = arr.findIndex(c=>c.id===v); const j = act==='cardUp'?i-1:i+1; if (i<0||j<0||j>=arr.length) break; [arr[i],arr[j]]=[arr[j],arr[i]]; S.settings.cards = arr; try{ await saveSettings(); }catch(err){ writeError(err); } break; }
-    case 'payGo': V.view='list'; V.listMode='list'; V.filter='all'; V.payF=v; V.sel.clear(); render(); window.scrollTo(0,0); break;
+    case 'payGo': V.view='list'; V.listMode='cal'; V.selDay=''; V.filter='all'; V.payF=v; V.sel.clear(); render(); window.scrollTo(0,0); break;
     case 'payFClear': V.payF=null; render(); break;
     case 'goLauncher': location.href = LAUNCHER_URL; break;
     case 'imeDebug': { const api = window.pywebview && window.pywebview.api; const out = document.getElementById('imeOut');
