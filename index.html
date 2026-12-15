@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rhyme v0.23.0</title>
+<title>Rhyme v0.24.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -506,7 +506,8 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 .mfab{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){
   .tabs{margin-left:18px}
-  .tabs button{flex-direction:row;gap:6px;font-size:14px;padding:8px 12px}
+  .tabs button{flex-direction:row;gap:5px;font-size:14px;padding:8px 8px}
+  .tabs{margin-left:12px}
   .tabs button svg{width:18px;height:18px}
   .rowbreak{display:none}
   .top-in .mnwrap{order:0;margin-left:auto;flex:0 0 auto}
@@ -627,10 +628,10 @@ body.fxdragging,body.fxdragging *{cursor:grabbing!important;user-select:none}
 <header class="top">
   <div class="top-in">
     <div class="brandbox">
-      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.23.0</span></div>
+      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.24.0</span></div>
       <div class="brandrow2"><div class="themesw" role="group" aria-label="화면 밝기"><button data-act="theme" data-v="auto" aria-pressed="true">자동</button><button data-act="theme" data-v="light" aria-pressed="false">밝게</button><button data-act="theme" data-v="dark" aria-pressed="false">어둡게</button></div><button class="designbtn" id="designBtn" data-act="design" aria-expanded="false" aria-controls="dsgn">🎨 디자인</button></div>
     </div>
-    <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>내역</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
+    <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="fixed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path><path d="M7 14h4M13 17h4"></path></svg><span>고정비 관리</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
     <span class="rowbreak" aria-hidden="true"></span>
     <div class="mnwrap"><div class="monthnav" aria-label="월 이동">
       <button data-act="prevMonth" aria-label="이전 달">‹</button><button class="mlabel" id="monthLabel" data-act="mpick" aria-haspopup="dialog" aria-expanded="false" title="연도·월 선택">10월</button><button data-act="nextMonth" aria-label="다음 달">›</button>
@@ -658,7 +659,7 @@ body.fxdragging,body.fxdragging *{cursor:grabbing!important;user-select:none}
 /* 저장용 원본: 화면이 그려지기 전의 문서를 그대로 보관 */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* 버전 표기: major.minor.patch (큰 구조 변경 . 기능 추가 . 작은 수정) */
-const APP_VERSION = '0.23.0';
+const APP_VERSION = '0.24.0';
 /* ============ 분류 정의 ============ */
 const CATS = {
   e: [
@@ -1256,6 +1257,7 @@ document.addEventListener('keydown', e => { if (/^(Arrow|Home|End|Tab|Escape)/.t
 
 /* ============ 홈: 이번 달 고정비 (표 + 출금일 간트) ============ */
 const FXTYPE = {reg:'정기고정', once:'일회성'};
+function viewFixed(){ return fxGanttPanel(fixedStatus(V.ym)); }
 function fxGanttPanel(fx){
   const dis = S.readOnly ? 'disabled' : '';
   const ym = V.ym, dim = daysIn(ym), td = today();
@@ -1276,7 +1278,7 @@ function fxGanttPanel(fx){
       <td><input class="fxin num" inputmode="numeric" data-fxf="${r.id}|a" value="${won(+r.a||0)}" aria-label="금액" ${dis}></td>
       ${cells}</tr>`; }).join('');
   return `<section class="panel fxpanel">
-    <h2>이번 달 고정비<span class="aside num">${fx.done}/${rows.length} 기록 · 예정 ${wonU(planned)} 중 <span class="fixc">${wonU(recorded)}</span></span></h2>
+    <h2>고정비 관리 · ${+V.ym.slice(5)}월<span class="aside num">${fx.done}/${rows.length} 기록 · 예정 ${wonU(planned)} 중 <span class="fixc">${wonU(recorded)}</span></span></h2>
     <div class="tbl-wrap"><table class="fxg"><colgroup><col style="width:86px"><col style="width:150px"><col style="width:100px"><col style="width:86px">${'<col>'.repeat(31)}</colgroup>
       <thead><tr><th class="c-type">고정비 유형</th><th class="c-name">고정비 내역</th><th class="c-acct">출금계좌</th><th class="c-amt">금액</th>${head}</tr></thead>
       <tbody>${body || `<tr><td colspan="35" class="empty">고정비가 없어요. 아래 [＋ 고정비 추가]로 만들어 주세요.</td></tr>`}</tbody>
@@ -1408,10 +1410,11 @@ function render(){
   const [y,m] = V.ym.split('-');
   document.getElementById('monthLabel').textContent = `${y.slice(2)}년 ${+m}월`;
   
-  document.querySelectorAll('[data-nav]').forEach(b => b.setAttribute('aria-current', b.dataset.nav===V.view?'page':'false'));
+  document.querySelectorAll('[data-nav]').forEach(b => b.setAttribute('aria-current', b.dataset.nav===(V.view==='list'?'home':V.view)?'page':'false'));
   const main = document.getElementById('main');
   if (S.mode==='loading'){ main.innerHTML = '<div class="empty">Rhyme 불러오는 중…</div>'; return; }
-  main.innerHTML = ({home:viewHome, dash:viewDash, list:viewList, report:viewReport, settings:viewSettings})[V.view]();
+  if (V.view==='list') V.view = 'home';
+  main.innerHTML = ({home:viewHome, dash:viewDash, fixed:viewFixed, report:viewReport, settings:viewSettings})[V.view]();
   afterRender();
   if (keepFid){ const el = document.querySelector(`[data-fid="${keepFid}"]`); if (el){ el.focus({preventScroll:true}); } }
 }
@@ -1457,8 +1460,8 @@ function viewHome(){
       </div>
       ${s.pointN ? `<div class="ptline">🅿 이번 달 포인트 결제 ${s.pointN}건 · ${won(s.point)}P <span class="faint">(기록용 · 합계에 넣지 않음)</span></div>` : ''}
     </section>
-    ${fxGanttPanel(fx)}
-  </div>`;
+  </div>
+  <div id="homeList" style="margin-top:16px">${viewList()}</div>`;
 }
 function budRow(k, spent, bud){
   const c = CAT[k]; const r = bud? spent/bud : 0;
@@ -1822,15 +1825,7 @@ function repYear(){
 function viewSettings(){
   const st = S.settings; const dis = S.readOnly?'disabled':'';
   return `
-  <div class="grid two-even">
-    <section class="panel" id="budget">${budgetPanel(st, dis)}</section>
-    <section class="panel"><h2>고정지출 목록<span class="aside num">${(st.fixed||[]).length}개 · 합계 ${wonU(fixedTotal())}</span></h2>
-      <div class="fxedit faint" style="font-size:12px"><span>이름</span><span class="c2">분류</span><span>금액</span><span class="c3">날짜</span><span></span></div>
-      <div id="fxList">${(st.fixed||[]).map(fxEditRow).join('')}</div>
-      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn small" data-act="fxAdd" ${dis}>＋ 항목 추가</button><button class="btn primary small" data-act="fxSave" ${dis}>목록 저장</button></div>
-      <p class="note">홈 화면의 ‘이번 달 고정지출’에서 한 번에 기록할 수 있어요. 금액이 달라진 달(전기·가스 등)은 기록 후 내역에서 고쳐 주세요.</p>
-    </section>
-  </div>
+  <section class="panel" id="budget">${budgetPanel(st, dis)}</section>
   ${cardPanel()}
   ${catIconPanel()}
   <div class="grid two-even" style="margin-top:16px">
@@ -2624,7 +2619,7 @@ document.addEventListener('click', async e => {
       await addCard(n, l4); setTimeout(()=>{ const el=document.getElementById('newCardName'); if (el) el.focus(); },0); break; }
     case 'cardDel': await deleteCard(v); break;
     case 'cardUp': case 'cardDown': { const arr = cardsList().slice(); const i = arr.findIndex(c=>c.id===v); const j = act==='cardUp'?i-1:i+1; if (i<0||j<0||j>=arr.length) break; [arr[i],arr[j]]=[arr[j],arr[i]]; S.settings.cards = arr; try{ await saveSettings(); }catch(err){ writeError(err); } break; }
-    case 'payGo': V.view='list'; V.listMode='cal'; V.selDay=''; V.filter='all'; V.payF=v; V.sel.clear(); render(); window.scrollTo(0,0); break;
+    case 'payGo': V.view='home'; V.listMode='cal'; V.selDay=''; V.filter='all'; V.payF=v; V.sel.clear(); render(); { const el = document.getElementById('homeList'); if (el) el.scrollIntoView(); } break;
     case 'payFClear': V.payF=null; render(); break;
     case 'goLauncher': location.href = LAUNCHER_URL; break;
     case 'imeDebug': { const api = window.pywebview && window.pywebview.api; const out = document.getElementById('imeOut');
