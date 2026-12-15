@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rhyme v0.22.0</title>
+<title>Rhyme v0.23.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -153,7 +153,7 @@ main{max-width:1080px;margin:0 auto;padding:16px 16px 96px}
 .pace-fill.over{background:var(--exp)}
 .pace-today{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
 .pace-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:8px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border-top:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:16px;border-top:1px solid var(--rule)}
 .kpi{padding:10px 4px 0;min-width:0}
 .kpi+.kpi{border-left:1px solid var(--rule);padding-left:10px}
 .kpi span{display:block;font-size:12px;color:var(--ink-2)}
@@ -591,16 +591,46 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fixc:#7BD69A}}
 :root[data-theme="dark"]{--fixc:#7BD69A}
 .fixc{color:var(--fixc)}
+.homegrid{display:grid;gap:16px}
+.fxpanel h2 .aside{font-weight:500}
+table.fxg{border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed;width:100%;min-width:1000px}
+.fxg th,.fxg td{border-bottom:1px solid var(--rule);padding:4px 3px;white-space:nowrap;vertical-align:middle}
+.fxg thead th{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface-2);text-align:left}
+.fxg th.c-amt{text-align:right}.fxg th,.fxg td{overflow:hidden;text-overflow:ellipsis}
+.fxg th.gd{padding:4px 0;text-align:center;font-weight:500;font-size:11px}
+.fxg th.gd.sun{color:var(--exp)} .fxg th.gd.sat{color:var(--inc)}
+.fxg th.gd.tday{background:var(--brand-soft);color:var(--brand-text);font-weight:700}
+.fxg td.gc{padding:0;height:30px;text-align:center;border-left:1px solid var(--rule);cursor:pointer;font-size:12px;font-weight:700}
+.fxg td.gc:hover{background:var(--surface-2)}
+.fxg td.gc.off,.fxg th.gd.off{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--rule) 4px 5px);cursor:default}
+.fxg td.gc.plan{background:color-mix(in srgb,var(--fixc) 22%,var(--surface));color:var(--fixc);box-shadow:inset 0 0 0 2px var(--fixc)}
+.fxg td.gc.hit{background:var(--fixc);color:#fff}
+.fxg td.gc.drop{background:color-mix(in srgb,var(--fixc) 45%,var(--surface));outline:2px dashed var(--fixc);outline-offset:-3px}
+.fxin{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 4px;font-size:13px;color:var(--ink)}
+.fxin:hover{border-color:var(--rule)} .fxin:focus{border-color:var(--brand-text);background:var(--surface);outline:none}
+select.fxin{padding:3px 0;cursor:pointer;font-size:12.5px}
+.fxin.num{text-align:right}
+.fxname{display:flex;align-items:center;gap:2px}
+.fxdrag{cursor:grab;color:var(--ink-3);padding:4px 3px;user-select:none;touch-action:none;font-size:14px;line-height:1}
+.fxdrag:hover{color:var(--fixc)}
+.fxdel{border:0;background:none;color:var(--ink-3);font-size:15px;padding:0 4px;opacity:.5}
+.fxdel:hover{opacity:1;color:var(--exp)}
+.fxg tfoot td{font-weight:600;border-bottom:0;padding-top:8px}
+.fxg tfoot td.gnote{font-weight:400;font-size:11.5px;white-space:normal}
+.fxbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fxghost{position:fixed;z-index:60;pointer-events:none;background:var(--fixc);color:#fff;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+body.fxdragging,body.fxdragging *{cursor:grabbing!important;user-select:none}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi:nth-child(n){border-left:1px solid var(--rule);padding-left:10px;border-top:0;margin-top:0}.kpi:nth-child(3n+1){border-left:0;padding-left:4px}.kpi:nth-child(n+4){border-top:1px solid var(--rule);margin-top:8px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <div class="brandbox">
-      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.22.0</span></div>
+      <div class="brand">Rhyme<span class="ver" title="버전 (major.minor.patch)">v0.23.0</span></div>
       <div class="brandrow2"><div class="themesw" role="group" aria-label="화면 밝기"><button data-act="theme" data-v="auto" aria-pressed="true">자동</button><button data-act="theme" data-v="light" aria-pressed="false">밝게</button><button data-act="theme" data-v="dark" aria-pressed="false">어둡게</button></div><button class="designbtn" id="designBtn" data-act="design" aria-expanded="false" aria-controls="dsgn">🎨 디자인</button></div>
     </div>
-    <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>내역</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
+    <nav class="tabs" aria-label="화면"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button><button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>내역</span></button><button data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"></rect><rect x="13" y="3" width="8" height="6" rx="1"></rect><rect x="13" y="11" width="8" height="10" rx="1"></rect><rect x="3" y="15" width="8" height="6" rx="1"></rect></svg><span>대시보드</span></button><button data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>결산</span></button><button data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>설정</span></button></nav>
     <span class="rowbreak" aria-hidden="true"></span>
     <div class="mnwrap"><div class="monthnav" aria-label="월 이동">
       <button data-act="prevMonth" aria-label="이전 달">‹</button><button class="mlabel" id="monthLabel" data-act="mpick" aria-haspopup="dialog" aria-expanded="false" title="연도·월 선택">10월</button><button data-act="nextMonth" aria-label="다음 달">›</button>
@@ -628,7 +658,7 @@ table.t.cardtbl td:nth-child(2),table.t.cardtbl th:nth-child(2),table.t.cardtbl 
 /* 저장용 원본: 화면이 그려지기 전의 문서를 그대로 보관 */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* 버전 표기: major.minor.patch (큰 구조 변경 . 기능 추가 . 작은 수정) */
-const APP_VERSION = '0.22.0';
+const APP_VERSION = '0.23.0';
 /* ============ 분류 정의 ============ */
 const CATS = {
   e: [
@@ -1217,7 +1247,106 @@ document.addEventListener('beforeinput', e => {
   koComp = null;      // 띄어쓰기·숫자 등: 조합 끝
 }, true);
 ['pointerdown','focusin'].forEach(t => document.addEventListener(t, () => { koComp = null; }, true));
+/* 한글로 바꿔 넣은 값은 브라우저가 '바뀜(change)'으로 알지 못해서, 칸을 떠날 때 직접 알려 줌 */
+document.addEventListener('input', e => { if (e.target && e.target.matches && e.target.matches('input[data-ko]')) e.target.__koDirty = true; }, true);
+document.addEventListener('change', e => { if (e.target) e.target.__koDirty = false; }, true);
+document.addEventListener('focusout', e => { const el = e.target; if (el && el.__koDirty){ el.__koDirty = false; setTimeout(()=>{ if (el.isConnected) el.dispatchEvent(new Event('change', {bubbles:true})); }, 0); } }, true);
 document.addEventListener('keydown', e => { if (/^(Arrow|Home|End|Tab|Escape)/.test(e.key)) koComp = null; }, true);
+
+
+/* ============ 홈: 이번 달 고정비 (표 + 출금일 간트) ============ */
+const FXTYPE = {reg:'정기고정', once:'일회성'};
+function fxGanttPanel(fx){
+  const dis = S.readOnly ? 'disabled' : '';
+  const ym = V.ym, dim = daysIn(ym), td = today();
+  const rows = fx.rows.slice().sort((a,b)=>(+a.day||1)-(+b.day||1));
+  const planned = rows.reduce((a,r)=>a+(+r.a||0),0), recorded = rows.reduce((a,r)=>a+(r.hit?r.hit.a:0),0);
+  const head = Array.from({length:31},(_,i)=>{ const d=i+1; if (d>dim) return `<th class="gd off"></th>`;
+    const wd = parse(`${ym}-${pad(d)}`).getDay(); return `<th class="gd ${wd===0?'sun':wd===6?'sat':''} ${`${ym}-${pad(d)}`===td?'tday':''}">${d}</th>`; }).join('');
+  const body = rows.map(r => {
+    const day = Math.min(+r.day||1, dim);
+    const cells = Array.from({length:31},(_,i)=>{ const d=i+1;
+      if (d>dim) return `<td class="gc off"></td>`;
+      const on = d===day;
+      return `<td class="gc ${on?(r.hit?'hit':'plan'):''}" data-fxday="${d}" data-fxid="${r.id}" ${on?`title="${r.hit?'기록됨 · 누르면 기록 취소':'누르면 이 날짜로 기록'}"`:`title="${d}일로 옮기기"`}>${on?(r.hit?'✓':'○'):''}</td>`; }).join('');
+    return `<tr data-fxrow="${r.id}">
+      <td><select class="fxin" data-fxf="${r.id}|type" aria-label="고정비 유형" ${dis}>${Object.entries(FXTYPE).map(([k,n])=>`<option value="${k}" ${(r.type||'reg')===k?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td><div class="fxname"><span class="fxdrag" data-fxdrag="${r.id}" title="끌어서 출금일 칸에 놓기" aria-label="${esc(r.name)} 끌어서 날짜 정하기">⠿</span><input class="fxin" data-ko lang="ko" data-fxf="${r.id}|name" value="${esc(r.name)}" aria-label="고정비 내역" ${dis}><button class="fxdel" data-act="fxDelRow" data-v="${r.id}" aria-label="${esc(r.name)} 삭제" title="삭제" ${dis}>×</button></div></td>
+      <td><input class="fxin" data-ko lang="ko" data-fxf="${r.id}|acct" value="${esc(r.acct||'')}" placeholder="—" aria-label="출금계좌" ${dis}></td>
+      <td><input class="fxin num" inputmode="numeric" data-fxf="${r.id}|a" value="${won(+r.a||0)}" aria-label="금액" ${dis}></td>
+      ${cells}</tr>`; }).join('');
+  return `<section class="panel fxpanel">
+    <h2>이번 달 고정비<span class="aside num">${fx.done}/${rows.length} 기록 · 예정 ${wonU(planned)} 중 <span class="fixc">${wonU(recorded)}</span></span></h2>
+    <div class="tbl-wrap"><table class="fxg"><colgroup><col style="width:86px"><col style="width:150px"><col style="width:100px"><col style="width:86px">${'<col>'.repeat(31)}</colgroup>
+      <thead><tr><th class="c-type">고정비 유형</th><th class="c-name">고정비 내역</th><th class="c-acct">출금계좌</th><th class="c-amt">금액</th>${head}</tr></thead>
+      <tbody>${body || `<tr><td colspan="35" class="empty">고정비가 없어요. 아래 [＋ 고정비 추가]로 만들어 주세요.</td></tr>`}</tbody>
+      <tfoot><tr><td colspan="3">합계</td><td class="num">${won(planned)}</td><td colspan="31" class="faint gnote">⠿ 를 끌어 날짜 칸에 놓거나, 날짜 칸을 눌러 출금일을 바꿔요. ○ 칸을 누르면 기록, ✓ 칸을 누르면 기록 취소.</td></tr></tfoot>
+    </table></div>
+    <div class="fxbtns">
+      <button class="btn small" data-act="fxAddRow" data-v="reg" ${dis}>＋ 정기고정 추가</button>
+      <button class="btn small" data-act="fxAddRow" data-v="once" ${dis}>＋ 이번 달 일회성 추가</button>
+      ${fx.done<rows.length ? `<button class="btn primary small" data-act="fxAll" ${dis}>남은 ${rows.length-fx.done}건 한 번에 기록</button>`:''}
+      ${fx.undoable.length ? `<button class="btn small danger" data-act="fxUndoAll" ${dis}>기록한 ${fx.undoable.length}건 모두 취소</button>`:''}
+    </div>
+  </section>`;
+}
+/* 고정비 한 항목의 값 바꾸기 */
+async function fxSet(id, patch, quiet){
+  const list = (S.settings.fixed||[]).slice(); const i = list.findIndex(f=>f.id===id); if (i<0) return;
+  const old = list[i]; const nx = {...old, ...patch};
+  if (patch.type === 'once') nx.once = V.ym; if (patch.type === 'reg') delete nx.once;
+  list[i] = nx; S.settings.fixed = list;
+  // 이미 기록한 내역이 있으면 날짜·이름·금액을 함께 맞춤
+  const hit = itemsOf(V.ym).find(x => x.t==='e' && x.f && x.m===old.name);
+  await saveSettings();
+  if (hit && (patch.day || patch.name || patch.a !== undefined)){
+    const it = {...hit}; if (patch.day) it.d = `${V.ym}-${pad(Math.min(patch.day, daysIn(V.ym)))}`; if (patch.name) it.m = patch.name; if (patch.a !== undefined) it.a = patch.a;
+    await upsertItem(it, hit.d);
+  }
+  if (!quiet) render();
+}
+function fxFieldSave(el){
+  const [id, k] = el.dataset.fxf.split('|'); const f = (S.settings.fixed||[]).find(x=>x.id===id); if (!f) return;
+  let v = el.value;
+  if (k==='a'){ v = parseInt(v.replace(/[^0-9]/g,''),10)||0; if (v===(+f.a||0)) return; }
+  else if (k==='name'){ v = v.trim(); if (!v){ el.value = f.name; toast('고정비 내역은 비울 수 없어요.'); return; } if (v===f.name) return; }
+  else if (k==='acct'){ v = v.trim(); if (v===(f.acct||'')) return; }
+  else if (k==='type'){ if (v===(f.type||'reg')) return; }
+  fxSet(id, {[k]: v}).then(()=>toast(k==='type' ? `${FXTYPE[v]}(으)로 바꿨어요.` : '고정비를 고쳤어요.'));
+}
+async function fxDay(id, d){
+  const r = fixedStatus(V.ym).rows.find(x=>x.id===id); if (!r) return;
+  if ((+r.day||1) === d || Math.min(+r.day||1, daysIn(V.ym)) === d){
+    if (r.hit) undoFixed(V.ym, new Set([r.hit.id]), false); else recordFixed([id]);
+    return;
+  }
+  await fxSet(id, {day:d}); toast(`${r.name} 출금일을 ${d}일로 옮겼어요.`);
+}
+/* 끌어서 놓기 (마우스·손가락 모두) */
+const FXD = { id:null, ghost:null, over:null };
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest('[data-fxdrag]'); if (!h || S.readOnly) return;
+  e.preventDefault();
+  FXD.id = h.dataset.fxdrag;
+  const name = (S.settings.fixed||[]).find(f=>f.id===FXD.id)?.name || '';
+  const g = FXD.ghost = document.createElement('div'); g.className = 'fxghost'; g.textContent = name; document.body.appendChild(g);
+  const z = curZoom()/100; g.style.left = (e.clientX/z + 8) + 'px'; g.style.top = (e.clientY/z + 8) + 'px';
+  document.body.classList.add('fxdragging');
+});
+document.addEventListener('pointermove', e => {
+  if (!FXD.id) return;
+  const z = curZoom()/100; FXD.ghost.style.left = (e.clientX/z + 8) + 'px'; FXD.ghost.style.top = (e.clientY/z + 8) + 'px';
+  const el = document.elementFromPoint(e.clientX, e.clientY); const td = el && el.closest('td[data-fxday]');
+  if (FXD.over && FXD.over !== td) FXD.over.classList.remove('drop');
+  FXD.over = td; if (td) td.classList.add('drop');
+});
+document.addEventListener('pointerup', e => {
+  if (!FXD.id) return;
+  const id = FXD.id, td = FXD.over; FXD.id = null; FXD.over = null;
+  if (FXD.ghost) FXD.ghost.remove(); FXD.ghost = null; document.body.classList.remove('fxdragging');
+  document.querySelectorAll('td.drop').forEach(x=>x.classList.remove('drop'));
+  if (td){ const d = +td.dataset.fxday; const r = fixedStatus(V.ym).rows.find(x=>x.id===id); if (r && Math.min(+r.day||1, daysIn(V.ym)) !== d) fxSet(id, {day:d}).then(()=>toast(`${r.name} 출금일을 ${d}일로 정했어요.`)); }
+});
 
 /* ============ 집계 ============ */
 const itemsOf = ym => (S.months[ym]||[]);
@@ -1306,9 +1435,10 @@ function viewHome(){
     heroSub = remain>=0 ? `예산보다 ${wonU(remain)} 덜 썼어요` : `예산보다 ${wonU(-remain)} 더 썼어요`;
   }
   const fx = fixedStatus(V.ym);
+  const fxSpent = list.filter(x => x.t==='e' && x.f && counted(x) && (CAT[x.c]||{}).g!=='saving').reduce((a,x)=>a+x.a,0);
   return `
   ${S.readOnly ? `<p class="note" style="margin:0 0 12px">보기 전용이에요. 입력하려면 소유자에게 편집 권한을 요청하세요.</p>`:''}
-  <div class="grid two">
+  <div class="homegrid">
     <section class="hero" aria-label="이번 달 생활비">
       <p class="hero-line">${heroLine}</p>
       <p class="hero-big num">${heroBig}</p>
@@ -1320,22 +1450,14 @@ function viewHome(){
       <div class="pace-legend num"><span>사용 ${bud?Math.round(s.live/bud*100):0}%</span>${isCur?`<span>오늘 = 한 달의 ${Math.round(todayPct)}%</span>`:''}</div>
       <div class="kpis">
         <div class="kpi"><span>수입</span><b class="num inc">${man(s.inc)}</b></div>
-        <div class="kpi"><span>지출</span><b class="num exp">${man(s.exp)}</b></div>
+        <div class="kpi"><span>지출</span><b class="num exp">${man(s.exp - fxSpent)}</b></div>
+        <div class="kpi"><span>고정지출</span><b class="num fixc">${man(fxSpent)}</b></div>
         <div class="kpi"><span>저축</span><b class="num sav">${man(s.saving)}</b></div>
         <div class="kpi"><span>남은 돈</span><b class="num">${s.inc? man(s.left) : '—'}</b></div>
       </div>
       ${s.pointN ? `<div class="ptline">🅿 이번 달 포인트 결제 ${s.pointN}건 · ${won(s.point)}P <span class="faint">(기록용 · 합계에 넣지 않음)</span></div>` : ''}
     </section>
-    <section class="panel">
-      <h2>이번 달 고정지출<span class="aside num">${fx.done}/${fx.rows.length} 기록</span></h2>
-      ${fx.rows.length ? `<p class="note" style="margin:0 0 6px">예정 ${wonU(fx.rows.reduce((a,r)=>a+(+r.a||0),0))} 중 ${wonU(fx.rows.reduce((a,r)=>a+(r.hit?r.hit.a:0),0))} 기록</p>` + fxVisible(fx.rows).map(r=>`<div class="fx"><span class="${r.hit?'ok':'todo'}">${r.hit?'✓':'○'}</span><span>${esc(r.name)} <span class="faint" style="font-size:12px">${r.day}일</span></span><span class="num ${r.hit?'':'faint'}">${won(r.hit? r.hit.a : r.a)}</span>${r.hit?`<button class="btn small ghost" data-act="fxUndoOne" data-id="${r.hit.id}" title="${esc(r.name)} 기록 취소" ${S.readOnly?'disabled':''}>취소</button>`:`<button class="btn small" data-act="fxOne" data-id="${r.id}" ${S.readOnly?'disabled':''}>기록</button>`}</div>`).join('')
-        + (fx.rows.length>6 ? `<button class="linkbtn" style="margin-top:8px" data-act="fxToggle">${V.fxOpen?'접기':`${fx.rows.length-6}개 더 보기`}</button>`:'')
-        + `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">`
-        + (fx.done<fx.rows.length ? `<button class="btn primary small" data-act="fxAll" ${S.readOnly?'disabled':''}>남은 ${fx.rows.length-fx.done}건 예정 금액으로 한 번에 기록</button>`:'')
-        + (fx.undoable.length ? `<button class="btn small danger" data-act="fxUndoAll" ${S.readOnly?'disabled':''}>기록한 ${fx.undoable.length}건 모두 취소</button>`:'')
-        + `</div>`
-        : `<div class="empty">고정지출 목록이 비어 있어요.<br><button class="btn" data-nav="settings">설정에서 추가하기</button></div>`}
-    </section>
+    ${fxGanttPanel(fx)}
   </div>`;
 }
 function budRow(k, spent, bud){
@@ -1345,7 +1467,7 @@ function budRow(k, spent, bud){
 function fxVisible(rows){ if (V.fxOpen) return rows; return rows.slice().sort((a,b)=>(!!a.hit)-(!!b.hit) || (a.day||1)-(b.day||1)).slice(0,6); }
 function fixedStatus(ym){
   const list = itemsOf(ym);
-  const rows = (S.settings.fixed||[]).map(f => ({...f, hit: list.find(x => x.t==='e' && x.f && x.m===f.name)}));
+  const rows = fixedFor(ym).map(f => ({...f, hit: list.find(x => x.t==='e' && x.f && x.m===f.name)}));
   const names = new Set(rows.map(r=>r.name));
   const undoable = list.filter(x => x.src==='fx' || (x.f && x.t==='e' && names.has(x.m) && !/^x\d{4}$/.test(x.id)));
   return {rows, done: rows.filter(r=>r.hit).length, undoable};
@@ -1741,7 +1863,8 @@ function viewSettings(){
   </div>
   ${S.desktop ? '' : ipPanel()}`;
 }
-const fixedTotal = () => (S.settings.fixed||[]).reduce((a,f)=>a+(+f.a||0),0);
+const fixedFor = ym => (S.settings.fixed||[]).filter(f => f.type!=='once' || f.once===ym);
+const fixedTotal = () => fixedFor(V.ym).reduce((a,f)=>a+(+f.a||0),0);
 /* 현금화 가능 금액 = 월 수입 − (생활비 예산 + 고정지출 합계) */
 function cashPlan(){
   const st = S.settings; const setInc = +st.monthlyIncome||0; const recInc = summarize(itemsOf(V.ym)).inc;
@@ -2287,7 +2410,8 @@ async function undoFixed(mk, ids, quiet){
 function readFxEditor(){
   return Array.from(document.querySelectorAll('#fxList .fxedit')).map(row=>{
     const g = k => row.querySelector(`[data-k="${k}"]`).value;
-    return {id:row.dataset.fx, name:g('name').trim(), c:g('c'), a:parseInt(g('a').replace(/[^0-9]/g,''),10)||0, day:Math.min(Math.max(parseInt(g('day'),10)||1,1),31)};
+    const old = (S.settings.fixed||[]).find(f=>f.id===row.dataset.fx) || {};
+    return {...old, id:row.dataset.fx, name:g('name').trim(), c:g('c'), a:parseInt(g('a').replace(/[^0-9]/g,''),10)||0, day:Math.min(Math.max(parseInt(g('day'),10)||1,1),31)};
   }).filter(f=>f.name);
 }
 
@@ -2372,6 +2496,7 @@ function toast(msg, action){
 function findItem(id, ym){ return (S.months[ym]||[]).find(x=>x.id===id) || Object.values(S.months).flat().find(x=>x.id===id); }
 
 document.addEventListener('click', async e => {
+  { const td = e.target.closest('td[data-fxday]'); if (td && !S.readOnly){ fxDay(td.dataset.fxid, +td.dataset.fxday); return; } }
   { const d = document.getElementById('dsgn'); if (d && !d.hidden && !e.target.closest('#dsgn') && !e.target.closest('#designBtn')) closeDesign(); }
   if (AC.list.length && !e.target.closest('.acwrap')) acClose();
   if (!e.target.closest('.mnwrap')) closePicker(false);
@@ -2442,6 +2567,12 @@ document.addEventListener('click', async e => {
     case 'week': { const n=+v; V.weekAnchor = n===0 ? today() : iso(addDays(parse(V.weekAnchor), n)); V.ym = ymOf(V.weekAnchor); render(); break; }
     case 'fxOne': recordFixed([v ?? b.dataset.id]); break;
     case 'fxToggle': V.fxOpen = !V.fxOpen; render(); break;
+    case 'fxAddRow': { const f = {id:uid(), name: v==='once' ? '일회성 고정비' : '새 고정비', c:'housing', a:0, day: V.ym===today().slice(0,7) ? new Date().getDate() : 1, type:v, ...(v==='once'?{once:V.ym}:{})};
+      S.settings.fixed = [...(S.settings.fixed||[]), f]; await saveSettings(); render();
+      setTimeout(()=>{ const el = document.querySelector(`[data-fxf="${f.id}|name"]`); if (el){ el.focus(); el.select(); } }, 30); break; }
+    case 'fxDelRow': { const f = (S.settings.fixed||[]).find(x=>x.id===v); if (!f || !confirm(`‘${f.name}’ 고정비를 목록에서 지울까요?\n(이미 기록한 내역은 남아요)`)) break;
+      const snap = (S.settings.fixed||[]).slice(); S.settings.fixed = snap.filter(x=>x.id!==v); await saveSettings(); render();
+      toast(`‘${f.name}’ 고정비를 지웠어요.`, {label:'되돌리기', fn: async ()=>{ S.settings.fixed = snap; await saveSettings(); render(); }}); break; }
     case 'fxUndoOne': { const it = itemsOf(V.ym).find(x=>x.id===b.dataset.id); if (!it) break;
       if (!confirm(`‘${it.m}’ ${wonU(it.a)} 기록을 취소할까요? 내역에서도 지워지고 다시 ‘기록’할 수 있게 돼요.`)) break;
       undoFixed(V.ym, new Set([it.id])); break; }
@@ -2531,6 +2662,7 @@ document.addEventListener('keydown', e => {
 }, true);
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey||e.metaKey) && (e.key==='s'||e.key==='S')){ e.preventDefault(); saveFile(); return; }
+  if (e.key==='Enter' && e.target.dataset && e.target.dataset.fxf && e.target.tagName==='INPUT'){ e.preventDefault(); e.target.blur(); return; }
   if (e.key==='Escape' && document.getElementById('dsgn') && !document.getElementById('dsgn').hidden){ closeDesign(); return; }
   if (e.key==='Escape' && document.getElementById('ghOverlay') && document.getElementById('ghOverlay').classList.contains('open')){ ghCloseSetup(); return; }
   if (e.key==='Escape' && document.getElementById('fsOverlay') && document.getElementById('fsOverlay').classList.contains('open')){ closeStorageSetup(); return; }
@@ -2554,6 +2686,7 @@ document.addEventListener('input', e => {
     document.querySelectorAll('#dsgn .pal').forEach(p => p.setAttribute('aria-pressed', p.classList.contains('palc')));
     clearTimeout(window.__cpT); window.__cpT = setTimeout(render, 250); return; }
   if ((e.target.id==='fMemo' || e.target.id==='fPlace') && F){ AC.field = e.target.id==='fMemo' ? 'm' : 'w'; AC.list = acSearch(e.target.value, AC.field); AC.idx = -1; acRender(); }
+  if (e.target.dataset && e.target.dataset.fxf && e.target.dataset.fxf.endsWith('|a')){ const el=e.target; const n=el.value.replace(/[^0-9]/g,''); el.value = n ? Number(n).toLocaleString('ko-KR') : ''; }
   if (e.target.id==='fAmt'){ const el=e.target; const neg = el.value.trim().startsWith('-'); const n = el.value.replace(/[^0-9]/g,''); el.value = n ? (neg?'-':'') + Number(n).toLocaleString('ko-KR') : (neg?'-':''); }
   if (e.target.classList.contains('amt-in')){ const el=e.target; const neg = el.value.trim().startsWith('-'); const n = el.value.replace(/[^0-9]/g,''); el.value = n ? (neg?'-':'') + Number(n).toLocaleString('ko-KR') : (neg?'-':''); return; }
   if (e.target.matches('[data-budget],[data-money],.fxedit [data-k="a"]')){ const n=e.target.value.replace(/[^0-9]/g,''); e.target.value = n?Number(n).toLocaleString('ko-KR'):''; }
@@ -2561,6 +2694,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   if (e.target.dataset.check){ const id=e.target.dataset.check; if (e.target.checked) V.sel.add(id); else V.sel.delete(id); updateSelUI(); return; }
+  if (e.target.dataset.fxf){ fxFieldSave(e.target); return; }
   if (e.target.dataset.fid && e.target.dataset.fid.startsWith('card:')){ cardFieldSave(e.target); return; }
   if (e.target.dataset.fid && e.target.dataset.fid.startsWith('ipn:')){ ipNameSave(e.target); return; }
   if (e.target.dataset.fid && e.target.dataset.fid.startsWith('cat:')){ catFieldSave(e.target); return; }
